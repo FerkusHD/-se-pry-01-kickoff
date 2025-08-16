@@ -4,10 +4,9 @@ services:
   mosquitto:
     image: eclipse-mosquitto:2
     container_name: mosquitto-broker
-    restart: always
+    restart: always # Si el contenedor se detiene (o el host reinicia), Docker lo levanta de nuevo automáticamente.
     ports:
       - "1883:1883"   # Puerto MQTT
-      - "9001:9001"   # WebSocket (opcional)
     volumes:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
